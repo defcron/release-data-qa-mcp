@@ -30,3 +30,7 @@ node buyer.mjs --quote reconcile_junit
 For a custom comparison, add the path to a local JSON request file after the tool name. The quote command checks the advertised amount, Base chain, USDC contract, receiving address and selected tool. The service validates custom inputs during the paid call.
 
 To submit a paid call, configure a dedicated buyer wallet locally and supply its key through `RELEASE_QA_BUYER_KEY`. Then run `node buyer.mjs --pay reconcile_junit request.json`. Omitting `request.json` pays to run the synthetic example. The command signs one payment and prints the comparison and receipt if settlement succeeds. If the call times out or returns no receipt, check the buyer wallet before retrying.
+
+## Support the project
+
+If the examples or release checks help your team, [sponsor Jeremy Carter on GitHub](https://github.com/sponsors/defcron). Sponsorship helps fund upkeep of the example client, public test fixtures, and MCP Registry listing. Custom comparisons are billed per call at the prices above.
