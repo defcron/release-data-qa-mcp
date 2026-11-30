@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.defcron/release-data-qa",
+  "title": "Release and Data QA",
+  "description": "Five x402 tools for JUnit, OCI, Base USDC, tender and MusicXML comparisons.",
+  "repository": {
+    "url": "https://github.com/defcron/release-data-qa-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://release-data-qa.defcronyke.workers.dev/mcp" }
+  ]
+}
