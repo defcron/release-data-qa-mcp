@@ -1,0 +1,11 @@
+{
+  "name": "release-data-qa-mcp-buyer-example",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@x402/core": "2.30.0",
+    "@x402/evm": "2.30.0",
+    "viem": "2.58.8"
+  }
+}

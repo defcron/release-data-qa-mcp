@@ -15,3 +15,18 @@ Custom comparisons use x402 V2 and USDC on Base. Your MCP client must support x4
 Use redacted inputs. Send support questions to [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
 
 This repository holds the public MCP Registry listing and its publishing workflow.
+
+## Try the buyer example
+
+Use Node.js 22 or later. The [buyer example](examples/buyer/buyer.mjs) connects to the public MCP endpoint and can preview a quote without a wallet.
+
+```bash
+cd examples/buyer
+npm ci
+node buyer.mjs --example reconcile_junit
+node buyer.mjs --quote reconcile_junit
+```
+
+For a custom comparison, add the path to a local JSON request file after the tool name. The quote command checks the advertised amount, Base chain, USDC contract, receiving address and selected tool. It does not verify the contents of the comparison request.
+
+To submit a paid call, configure a dedicated buyer wallet locally and supply its key through `RELEASE_QA_BUYER_KEY`. Then run `node buyer.mjs --pay reconcile_junit request.json`. Omitting `request.json` pays to run the synthetic example. The command signs one payment and prints the comparison and receipt if settlement succeeds. If the call times out or returns no receipt, check the buyer wallet before retrying.
