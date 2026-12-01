@@ -14,7 +14,7 @@ case "$mode" in
   *) printf '%s\n' 'mode must be quote or pay.' >&2; exit 2 ;;
 esac
 
-repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
 snapshot=$(env -u RELEASE_QA_BUYER_KEY node "$repo/examples/tender-deadline/watch-find-a-tender.mjs" \
   "${TENDER_OCID:?Provide a procurement identifier}" "${TENDER_REVIEWED_NOTICE:?Provide a reviewed notice}")
 status=$(jq -er '.status' <<< "$snapshot")
@@ -40,7 +40,7 @@ trap 'unlink "$request"' EXIT
 jq -ce '.request' <<< "$snapshot" > "$request"
 
 buyer="$repo/examples/buyer"
-env -u RELEASE_QA_BUYER_KEY npm ci --prefix "$buyer" --ignore-scripts --no-audit --no-fund
+(cd "$buyer" && env -u RELEASE_QA_BUYER_KEY npm ci --ignore-scripts --no-audit --no-fund)
 if [[ $mode == quote ]]; then
   env -u RELEASE_QA_BUYER_KEY node "$buyer/buyer.mjs" --http --quote compare_tender_notices "$request"
   printf 'status=quote_returned\n' >> "$GITHUB_OUTPUT"

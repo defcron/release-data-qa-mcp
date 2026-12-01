@@ -36,7 +36,7 @@ jq -e 'select(.status == "comparison_available") | .request' next.json > next-re
 node ../buyer/buyer.mjs --http --quote compare_tender_notices next-request.json
 ```
 
-Install the buyer client's dependencies first with `npm ci --prefix ../buyer`. In a scheduled job, only build the quote if the status is `comparison_available`. Use a funded x402 client for an approved comparison at 0.04 USDC. Save the report and transaction hash before advancing the reviewed notice ID. If a paid call times out, check the wallet before retrying. Running the watcher alone contacts only Find a Tender and makes no payment.
+Install the buyer client's dependencies first with `(cd ../buyer && npm ci)`. In a scheduled job, only build the quote if the status is `comparison_available`. Use a funded x402 client for an approved comparison at 0.04 USDC. Save the report and transaction hash before advancing the reviewed notice ID. If a paid call times out, check the wallet before retrying. Running the watcher alone contacts only Find a Tender and makes no payment.
 
 The [GitHub Actions step](../../actions/tender-notice-check) runs the watcher and quotes only the next eligible notice. It can also buy one comparison for a notice ID you explicitly approve.
 

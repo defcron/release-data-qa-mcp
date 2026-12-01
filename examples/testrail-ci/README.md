@@ -59,6 +59,42 @@ Pin the action to a reviewed commit before enabling payment. To turn it into a p
 
 A settled run sets `receipt`, `matches`, and `report-path`. A mismatch fails the step and leaves the report on the runner. If you need the report later, use a follow-up step with `if: always()` and the report path output. The report can contain TestRail case IDs.
 
+## Preview the quote in GitLab CI
+
+Add this job to `.gitlab-ci.yml` after the upload job. Replace `upload_testrail` with the job that publishes the JSON exports and XML shards as artifacts. That job should also publish `UPLOAD_START` and `UPLOAD_END` as dotenv variables. Omit the `--tests` line if the exported results already contain case IDs.
+
+```yaml
+testrail_quote:
+  image: node:22-bookworm
+  needs:
+    - job: upload_testrail
+      artifacts: true
+  when: manual
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y --no-install-recommends git python3
+  script:
+    - |
+      set -eu
+      umask 077
+      work=$(mktemp -d)
+      trap 'rm -rf -- "$work"' EXIT
+      work=$(cd "$work" && pwd -P)
+      git clone -q --depth 1 --branch v1.0.2 \
+        https://github.com/defcron/release-data-qa-mcp.git "$work/client"
+      test "$(git -C "$work/client" rev-parse HEAD)" = 063f5e61e328499af7e9ace8a3347f61363870ab
+      python3 "$work/client/examples/testrail-ci/prepare.py" \
+        --results artifacts/testrail-results.json \
+        --tests artifacts/testrail-tests.json \
+        --start "$UPLOAD_START" --end "$UPLOAD_END" -- artifacts/junit/*.xml \
+        > "$work/request.json"
+      buyer="$work/client/examples/buyer"
+      (cd "$buyer" && npm ci --ignore-scripts --no-audit --no-fund)
+      node "$buyer/buyer.mjs" --http --quote reconcile_junit "$work/request.json"
+```
+
+This job previews the live 0.02 USDC Base quote using the sanitized input. It requires no wallet key. The buyer client checks the route, network, token, and price. For a paid gate, use the same pinned client and request on a protected runner with an approved buyer wallet. Record the settlement receipt per upload batch before retrying an uncertain run.
+
 ## Run a paid check
 
 On a trusted runner with an approved AgentCash wallet, the following makes a paid request capped at 0.02 USDC. Run it once for the batch and keep the receipt before retrying any uncertain request. Use a file-capable client for requests above 120,000 bytes, which can exceed a command-line argument limit.

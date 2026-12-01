@@ -26,9 +26,9 @@ if ! jq -e '
   exit 2
 fi
 
-repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
 buyer="$repo/examples/buyer"
-env -u RELEASE_QA_BUYER_KEY npm ci --prefix "$buyer" --ignore-scripts --no-audit --no-fund
+(cd "$buyer" && env -u RELEASE_QA_BUYER_KEY npm ci --ignore-scripts --no-audit --no-fund)
 if [[ $mode == quote ]]; then
   env -u RELEASE_QA_BUYER_KEY node "$buyer/buyer.mjs" --http --quote compare_container_indexes "$OCI_REQUEST"
   exit 0

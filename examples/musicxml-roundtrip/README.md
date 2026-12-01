@@ -10,7 +10,7 @@ Run from the repository root with Python 3 and Node.js 22 or later. The request 
 work=$(mktemp -d)
 curl -fsSL https://musicxml-roundtrip-check.defcronyke.workers.dev/tools/prepare-musicxml-request.py -o "$work/prepare.py"
 python3 "$work/prepare.py" examples/musicxml-roundtrip/baseline.musicxml examples/musicxml-roundtrip/export.musicxml > "$work/request.json"
-npm ci --prefix examples/buyer
+(cd examples/buyer && npm ci)
 node examples/buyer/buyer.mjs --http --quote compare_musicxml "$work/request.json"
 ```
 

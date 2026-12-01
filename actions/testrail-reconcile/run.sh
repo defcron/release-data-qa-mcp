@@ -13,7 +13,7 @@ case "$mode" in
   *) printf '%s\n' 'mode must be quote or pay.' >&2; exit 2 ;;
 esac
 
-repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
 shopt -s nullglob
 reports=("$JUNIT_DIRECTORY"/*.xml)
 if (( ${#reports[@]} == 0 )); then
@@ -29,7 +29,7 @@ if [[ -n ${TESTRAIL_TESTS:-} ]]; then adapter+=(--tests "$TESTRAIL_TESTS"); fi
 python3 "$repo/examples/testrail-ci/prepare.py" "${adapter[@]}" -- "${reports[@]}" > "$work/request.json"
 
 buyer="$repo/examples/buyer"
-npm ci --prefix "$buyer" --ignore-scripts --no-audit --no-fund
+(cd "$buyer" && env -u RELEASE_QA_BUYER_KEY npm ci --ignore-scripts --no-audit --no-fund)
 if [[ $mode == quote ]]; then
   node "$buyer/buyer.mjs" --http --quote reconcile_junit "$work/request.json" > "$work/quote.json"
   jq -e 'select(.network == "eip155:8453" and .amount_micros == "20000")' "$work/quote.json"
