@@ -20,6 +20,8 @@ Use redacted inputs. Send support questions to [Jeremy Carter](mailto:jeremy@jer
 
 This repository holds the public MCP Registry listing and its publishing workflow.
 
+[Find this server in MCP Lantern](https://mcplantern.com/server/sub_0573b6813225), which checks the public Streamable HTTP endpoint.
+
 ## Try the buyer example
 
 Use Node.js 22 or later. The [buyer example](examples/buyer/buyer.mjs) supports Streamable HTTP MCP and direct x402 HTTP. Both can preview a quote without a wallet.
