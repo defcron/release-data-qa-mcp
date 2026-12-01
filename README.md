@@ -48,7 +48,7 @@ Use these seller records to find the individual HTTP endpoints if your MCP clien
 - [Prepare TestRail and JUnit shard inputs](examples/testrail-ci). The local adapter filters to your upload window and strips test names and logs. The synthetic match and drift fixtures let you try it before using your own data. Its guide includes an optional paid comparison with a 0.02 USDC cap.
 - [Download the container release gate](https://container-image-release-check.defcronyke.workers.dev/ci/release-gate.sh). Prepare an OCI index comparison locally, or run the paid promotion check with a 0.03 USDC cap. See the [Memship ARM64 example](examples/memship-oci) for digest-pinned inputs and the resulting promotion decision.
 - [Book a C$1,000 TestRail CI pilot](https://junit-import-reconciler.defcronyke.workers.dev/team-review). Get an evidence report, a reusable CI command, and one retest for one rollout. An [800 USDC WURK checkout](https://wurk.fun/store/de168796-3c92-42f9-b41c-3b3a6e2b5c24) is also available.
-- [Book a C$1,000 independent release review](https://container-image-release-check.defcronyke.workers.dev/team-review). Choose an image-index comparison or an ARM64 runtime acceptance check.
+- [Book a C$1,000 independent release review](https://container-image-release-check.defcronyke.workers.dev/team-review). Choose an image-index comparison or an ARM64 runtime acceptance check. The image-index review also has an [800 USDC WURK checkout](https://wurk.fun/store/3f7bb1b8-f7d9-4de2-8c2c-653363b2680a).
 
 ## Support the project
 
