@@ -31,6 +31,16 @@ For a custom comparison, add the path to a local JSON request file after the too
 
 To submit a paid call, configure a dedicated buyer wallet locally and supply its key through `RELEASE_QA_BUYER_KEY`. Then run `node buyer.mjs --pay reconcile_junit request.json`. Omitting `request.json` pays to run the synthetic example. The command signs one payment and prints the comparison and receipt if settlement succeeds. If the call times out or returns no receipt, check the buyer wallet before retrying.
 
+## Buy via Agent402
+
+Use these seller records to find the individual HTTP endpoints if your MCP client does not support x402. Each record identifies its paid POST route on Base. Open the listing or use the free worked example before submitting a paid request with an x402-capable client.
+
+- [JUnit Import Reconciler](https://agent402.tools/api/index?seller=https%3A%2F%2Fjunit-import-reconciler.defcronyke.workers.dev)
+- [Container Image Release Check](https://agent402.tools/api/index?seller=https%3A%2F%2Fcontainer-image-release-check.defcronyke.workers.dev)
+- [Stablecoin Payout Reconciler](https://agent402.tools/api/index?seller=https%3A%2F%2Fstablecoin-payout-reconciler.defcronyke.workers.dev)
+- [Tender Addendum Tracker](https://agent402.tools/api/index?seller=https%3A%2F%2Ftender-addendum-tracker.defcronyke.workers.dev)
+- [MusicXML Round-Trip Check](https://agent402.tools/api/index?seller=https%3A%2F%2Fmusicxml-roundtrip-check.defcronyke.workers.dev)
+
 ## Support the project
 
 If the examples or release checks help your team, [sponsor Jeremy Carter on GitHub](https://github.com/sponsors/defcron). Sponsorship helps fund upkeep of the example client, public test fixtures, and MCP Registry listing. Custom comparisons are billed per call at the prices above.
