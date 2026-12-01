@@ -1,0 +1,23 @@
+{
+  "matches": false,
+  "expected_count": 1,
+  "matched_count": 0,
+  "matched_amount_micros": "0",
+  "findings": [
+    {
+      "reference": "synthetic-001",
+      "codes": [
+        "matching_usdc_transfer_missing"
+      ],
+      "observed": null
+    }
+  ],
+  "extra_transfers": [
+    {
+      "transaction_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "log_index": "0x3",
+      "recipient": "0x2222222222222222222222222222222222222222",
+      "amount_micros": "1400000"
+    }
+  ]
+}

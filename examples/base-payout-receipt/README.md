@@ -30,3 +30,18 @@ node prepare-payout-ledger.mjs ledger-from-csv.json > request.json
 ```
 
 Use up to 200 rows. Add an optional `log_index` in decimal or hex to select the exact transfer in a transaction. If the export leaves it blank, the comparison matches by recipient and amount within the transaction. Keep the expected ledger separate from the on-chain receipt data. Run the steps after the batch finalizes, preview the quote, and use an approved buyer wallet only when you need the report.
+
+## Reconcile one ERC-4337 payout operation
+
+For a smart-account batch, save the approved treasury, payout recipients and amounts, and the recorded user operation hash. After finalization on Base, save the result object from `eth_getUserOperationReceipt` or the viem user operation receipt. Use a separate comparison for each operation. [Pimlico payout guide](https://docs.pimlico.io/guides/how-to/payments/payouts) · [ERC-7769 receipt format](https://eips.ethereum.org/EIPS/eip-7769)
+
+```sh
+node prepare-user-operation.mjs example-approved-operation.json \
+  example-operation-receipt.json > request.json
+curl -sS -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' \
+  --data-binary @request.json https://stablecoin-payout-reconciler.defcronyke.workers.dev/v1/reconcile
+```
+
+The adapter matches the recorded operation hash and treasury, then selects only native USDC transfers from that treasury in the operation's own logs. The synthetic operation emits one transfer for 1.40 USDC against an approved 1.50 USDC. The [worked comparison report](example-operation-result.json) shows the approved row as unmatched and the 1.40 USDC transfer as extra. An unrelated transfer in the containing transaction is outside the scope of the report.
+
+A failed user operation becomes a failed scoped receipt even if the enclosing transaction succeeded. If the operation also spent USDC on fees, track those transfers explicitly when reconciling the approved outflow. The adapter processes saved JSON locally. Obtain the receipt from a trusted Base bundler and check finality before relying on the result.
