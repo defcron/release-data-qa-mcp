@@ -1,0 +1,9 @@
+{
+  "signature": "5o8SNb6CaQhVbHpeE55gTnvsFP8ZjdBcJyysBgZ8jqMZugJ6qD2kJbX9bTUzWPUv5XmWV45jwHjsob6YetAoizSy",
+  "source_token_account": "2zQ9LNHUVK1GxaHUxbPk2yyBpriSxH4kaioj3SWAwhHU",
+  "recipient_token_account": "3F72P7DKhYUZtTtz7WcgTcqcTe8trr2z8TBRw2mVXtnr",
+  "recipient_owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+  "amount_micros": "7383",
+  "instruction_index": 2,
+  "inner_instruction_index": 0
+}

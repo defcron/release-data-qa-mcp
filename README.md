@@ -84,4 +84,6 @@ Each seller record identifies the exact paid POST route on Base. Check its Base 
 
 ## Support the project
 
+The [Solana USDC receipt prototype](examples/solana-usdc-receipt) is a free, read-only CLI example. It checks an indexed SPL Token transfer and replays finalized public evidence without a wallet or API key.
+
 Sponsorship funds maintenance of the example client, public test fixtures, and MCP Registry listing. [Sponsor Jeremy Carter](https://github.com/sponsors/defcron) or [sponsor gptenv](https://github.com/sponsors/gptenv) through GitHub Sponsors.
