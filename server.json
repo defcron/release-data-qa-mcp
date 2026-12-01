@@ -7,7 +7,8 @@
     "url": "https://github.com/defcron/release-data-qa-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "websiteUrl": "https://release-data-qa.defcronyke.workers.dev/",
+  "version": "1.0.1",
   "remotes": [
     { "type": "streamable-http", "url": "https://release-data-qa.defcronyke.workers.dev/mcp" }
   ]
