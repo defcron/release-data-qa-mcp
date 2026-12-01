@@ -29,8 +29,10 @@ This repository holds the public MCP Registry listing and its publishing workflo
 The [Release and Data QA skill](skills/release-data-qa/SKILL.md) helps an agent choose a comparison, get a free example, and use a quote to make an authorized payment.
 
 ```sh
-npx skills add defcron/release-data-qa-mcp --skill release-data-qa
+npx skills add https://release-data-qa.defcronyke.workers.dev --skill release-data-qa
 ```
+
+The service domain provides a discovery manifest and verifies the downloaded skill with a SHA-256 digest. The GitHub repository remains available as an installation source.
 
 ## Try the buyer example
 
