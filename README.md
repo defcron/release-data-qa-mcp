@@ -22,20 +22,21 @@ This repository holds the public MCP Registry listing and its publishing workflo
 
 ## Try the buyer example
 
-Use Node.js 22 or later. The [buyer example](examples/buyer/buyer.mjs) connects to the public MCP endpoint and can preview a quote without a wallet.
+Use Node.js 22 or later. The [buyer example](examples/buyer/buyer.mjs) supports Streamable HTTP MCP and direct x402 HTTP. Both can preview a quote without a wallet.
 
 ```bash
 cd examples/buyer
 npm ci
 node buyer.mjs --example reconcile_junit
 node buyer.mjs --quote reconcile_junit
+node buyer.mjs --http --quote reconcile_junit
 ```
 
 For a custom comparison, add the path to a local JSON request file after the tool name. The quote command checks the advertised amount, Base chain, USDC contract, receiving address and selected tool. The service validates custom inputs during the paid call.
 
-For HTTP clients, `get_example` also returns `http.url`, `http.method`, and `http.content_type`. Send the same request object to that URL with an x402-capable HTTP client. An unsigned POST returns the quote before you decide whether to sign.
+Add `--http` before the mode to use the product’s pinned x402 HTTP endpoint. The command reads the Base quote from `Payment-Required` and checks the same terms as the MCP client. For another x402 client, use the URL, method, and content type returned by MCP’s `get_example` tool.
 
-To submit a paid call, configure a dedicated buyer wallet locally and supply its key through `RELEASE_QA_BUYER_KEY`. Then run `node buyer.mjs --pay reconcile_junit request.json`. Omitting `request.json` pays to run the synthetic example. The command signs one payment and prints the comparison and receipt if settlement succeeds. If the call times out or returns no receipt, check the buyer wallet before retrying.
+To submit a paid call, configure a dedicated buyer wallet locally and supply its key through `RELEASE_QA_BUYER_KEY`. Then run `node buyer.mjs --pay reconcile_junit request.json` for MCP or `node buyer.mjs --http --pay reconcile_junit request.json` for direct HTTP. Omitting `request.json` pays to run the synthetic example. The command signs one payment and prints the comparison and receipt if settlement succeeds. If the call times out or returns no receipt, check the buyer wallet before retrying.
 
 ## Buy via Agent402
 
