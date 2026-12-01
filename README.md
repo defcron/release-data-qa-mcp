@@ -1,5 +1,7 @@
 # Release and Data QA
 
+[![Release and Data QA MCP connector](https://glama.ai/mcp/connectors/io.github.defcron/release-data-qa/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.defcron/release-data-qa)
+
 Connect an MCP client to `https://release-data-qa.defcronyke.workers.dev/mcp` using Streamable HTTP. Start with the free `get_example` tool for a worked request, result, and JSON Schema for a successful comparison. The paid tools are marked as non-idempotent because submitting another signed request can incur another charge.
 
 [Open the service homepage](https://release-data-qa.defcronyke.workers.dev/) to browse the five free examples and current review offers.
