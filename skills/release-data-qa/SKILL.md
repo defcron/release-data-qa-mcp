@@ -7,6 +7,8 @@ description: Compare TestRail results with JUnit reports, check OCI image platfo
 
 Connect to `https://release-data-qa.defcronyke.workers.dev/mcp` with Streamable HTTP. Call `get_example` with the comparison tool name to see a free synthetic request, result, and direct HTTP endpoint. If MCP is unavailable, use the free example and API specification from the relevant service page.
 
+For a team pilot or hands-on review, read `team_review` in the worked example. It contains the current CAD booking page and the WURK listing. Check the scope on the booking page and confirm the checkout amount before placing an order.
+
 | Tool | Use when | USDC on Base |
 | --- | --- | ---: |
 | `reconcile_junit` | Verify an upload against TestRail case IDs, statuses, and counts within one upload window. | 0.02 |
