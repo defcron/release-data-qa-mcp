@@ -106,22 +106,42 @@ export function verifyBalanceEvidence(entry, transaction) {
   };
 }
 
-async function main() {
-  const [file, ...extra] = process.argv.slice(2);
-  if (!file || extra.length) throw new Error(`Usage: node ${fileURLToPath(import.meta.url)} payout.json`);
-  const entry = JSON.parse(await readFile(file, 'utf8'));
-  validateEntry(entry);
+function readTransaction(body) {
+  if (body?.jsonrpc === '2.0') {
+    if (body.error || !body.result) throw new Error('Transaction data is unavailable.');
+    return body.result;
+  }
+  return body;
+}
+
+async function fetchFinalizedTransaction(signature) {
   const response = await fetch(rpcUrl, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'error',
     signal: AbortSignal.timeout(10000),
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTransaction', params: [
-      entry.signature, { encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 1 },
+      signature, { encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 1 },
     ] }),
   });
   if (!response.ok) throw new Error(`Solana RPC returned HTTP ${response.status}.`);
   const body = await response.json();
-  if (body.id !== 1 || body.error || !body.result) throw new Error('Finalized transaction data is unavailable.');
-  const result = verifyBalanceEvidence(entry, body.result);
+  if (body?.jsonrpc !== '2.0' || body.id !== 1) throw new Error('Invalid JSON-RPC response.');
+  return readTransaction(body);
+}
+
+async function main() {
+  const [file, option, receiptFile, ...extra] = process.argv.slice(2);
+  if (!file || (option !== undefined && (option !== '--receipt' || !receiptFile)) || extra.length) {
+    throw new Error(`Usage: node ${fileURLToPath(import.meta.url)} payout.json [--receipt transaction.json]`);
+  }
+  const entry = JSON.parse(await readFile(file, 'utf8'));
+  validateEntry(entry);
+  const transaction = receiptFile
+    ? readTransaction(JSON.parse(await readFile(receiptFile, 'utf8')))
+    : await fetchFinalizedTransaction(entry.signature);
+  const result = {
+    ...verifyBalanceEvidence(entry, transaction),
+    evidence_source: receiptFile ? 'local_receipt_finality_unverified' : 'finalized_mainnet_rpc',
+  };
   console.log(JSON.stringify(result, null, 2));
   if (!result.matches) process.exitCode = 1;
 }
