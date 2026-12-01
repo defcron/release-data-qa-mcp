@@ -18,6 +18,8 @@ Custom comparisons use x402 V2 and USDC on Base. Your MCP client must support x4
 | `compare_tender_notices` | Changes such as a new deadline between two notice records | [Tender deadline extension](https://tender-addendum-tracker.defcronyke.workers.dev/example/notice-rows) | 0.04 | [HTTP route](https://agent-tools.cloud/services/tender-addendum-tracker-defcronyke-workers-dev-sub3430) |
 | `compare_musicxml` | Differences in notes, timing, voices, key signatures, and explicit key cancellations between two scores | [Missing key cancellation](https://musicxml-roundtrip-check.defcronyke.workers.dev/example/key-cancellation) | 0.04 | [HTTP route](https://agent-tools.cloud/services/musicxml-roundtrip-check-defcronyke-workers-dev-sub3431) |
 
+The [HTTP payment catalog](https://release-data-qa.defcronyke.workers.dev/.well-known/x402) lists the five exact POST URLs, synthetic request bodies, prices, standalone OpenAPI specs, and browser checkout links. Use the individual OpenAPI links for clients that discover APIs from OpenAPI.
+
 The [Agent Tools MCP card](https://agent-tools.cloud/mcp/servers/release-and-data-qa) checks discovery and health. MCP payment quotes are returned by tool calls and can be previewed with the buyer example below. For HTTP x402, use the individual verified routes in the table.
 
 The [Glama connector](https://glama.ai/mcp/connectors/io.github.defcron/release-data-qa) lists all five comparison tools and the free `get_example` tool. Use the free tool to preview a worked input, then use the buyer example or an x402-capable HTTP client when you are ready to pay for your own comparison.
