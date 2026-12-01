@@ -102,7 +102,17 @@ curl -fsS --get https://agent402.tools/api/route \
     {url, price, routerDispatchReason, executeViaCallableNow, executeViaLane}'
 ```
 
-If `routerDispatchReason` is `settlement_required`, automatic dispatch is unavailable for that route. A result with `executeViaCallableNow: true` can still expose a separate execution option. To pay the service directly, start with `node buyer.mjs --http --quote reconcile_base_usdc` or [open the payout checkout](https://release-data-qa.defcronyke.workers.dev/buy/reconcile_base_usdc). Review the live quote and any routing fee before choosing a payment path.
+On December 1, 2026, these free Base searches returned the matching service first. Agent402 reported each route callable through its limited `unproven` lane.
+
+| Service | Free search | Direct (USDC) | Agent402 (USDC) |
+| --- | --- | ---: | ---: |
+| [JUnit Import Reconciler](https://junit-import-reconciler.defcronyke.workers.dev/) | [Preview match and quote](https://agent402.tools/api/route?q=reconcile+missing+and+duplicate+TestRail+case+results+against+JUnit+XML+shard+uploads&network=base&include=external) | 0.02 | 0.05 |
+| [Container Image Release Check](https://container-image-release-check.defcronyke.workers.dev/) | [Preview match and quote](https://agent402.tools/api/route?q=compare+two+OCI+container+image+indexes+added+removed+platforms+changed+image+digests&network=base&include=external) | 0.03 | 0.05 |
+| [Stablecoin Payout Reconciler](https://stablecoin-payout-reconciler.defcronyke.workers.dev/) | [Preview match and quote](https://agent402.tools/api/route?q=reconcile+a+stablecoin+payout+ledger+with+USDC+blockchain+receipts+to+detect+missing+and+duplicate+rows&network=base&include=external) | 0.05 | 0.12 |
+| [Tender Addendum Tracker](https://tender-addendum-tracker.defcronyke.workers.dev/) | [Preview match and quote](https://agent402.tools/api/route?q=compare+two+UK+Find+a+Tender+notice+versions+for+addenda+changes+to+deadlines+and+lots&network=base&include=external) | 0.04 | 0.05 |
+| [MusicXML Round-Trip Check](https://musicxml-roundtrip-check.defcronyke.workers.dev/) | [Preview match and quote](https://agent402.tools/api/route?q=compare+MusicXML+score+before+and+after+round+trip+export+detect+note+duration+voice+metadata+changes&network=base&include=external) | 0.04 | 0.05 |
+
+Check `executeViaCallableNow` and confirm the exact seller URL before paying. The routed price includes Agent402’s fee. Use the [direct browser checkout](https://release-data-qa.defcronyke.workers.dev/) or the pinned buyer client above to choose the seller directly. [Agent402 routing terms](https://agent402.tools/sell)
 
 - [JUnit Import Reconciler](https://agent402.tools/api/index?seller=https%3A%2F%2Fjunit-import-reconciler.defcronyke.workers.dev)
 - [Container Image Release Check](https://agent402.tools/api/index?seller=https%3A%2F%2Fcontainer-image-release-check.defcronyke.workers.dev)
