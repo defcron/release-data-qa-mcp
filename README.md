@@ -32,7 +32,7 @@ The [Release and Data QA skill](skills/release-data-qa/SKILL.md) helps an agent 
 npx skills add https://release-data-qa.defcronyke.workers.dev --skill release-data-qa
 ```
 
-The service domain provides a discovery manifest and verifies the downloaded skill with a SHA-256 digest. The GitHub repository remains available as an installation source.
+The service domain provides a discovery manifest with a SHA-256 digest so the installer can verify the download. The GitHub repository remains available as an installation source.
 
 ## Try the buyer example
 
