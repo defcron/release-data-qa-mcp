@@ -1,0 +1,57 @@
+# Prepare a TestRail shard reconciliation in CI
+
+Use this after all shard uploads finish. The adapter converts JUnit and TestRail exports into a request for the [JUnit Import Reconciler](https://junit-import-reconciler.defcronyke.workers.dev/). It runs locally on Python 3.9+ and requires no credentials or dependencies.
+
+1. Export all pages of [results for one TestRail run](https://support.testrail.com/hc/en-us/articles/7077819312404-Results) into one JSON array. Include `id`, `test_id`, `status_id`, `created_on` and, where available, `case_id`. If any selected rows omit `case_id`, export the same run's tests as well so the adapter can join test IDs to case IDs.
+2. Pick an upload interval in Unix seconds. The start is inclusive and the end is exclusive. Use a run and interval reserved for this batch so unrelated results cannot hide a missing upload.
+3. Use JUnit reports with explicit `test_id` properties. Adjust `--skipped-status` if the run uses a different ID for skipped tests.
+
+```sh
+python3 prepare.py --results results.json --tests tests.json \
+  --start "$UPLOAD_START" --end "$UPLOAD_END" shard-*.xml > request.json
+```
+
+Omit `--tests` when every result already contains a case ID. The output keeps case IDs, status markers and row counts. It removes test names, comments, stack traces, log output and timestamps. Case IDs can still be sensitive, so inspect the payload before sending it.
+
+## Try the synthetic controls
+
+Both controls use the same two JUnit shards and case mappings. From this directory, run:
+
+```sh
+python3 prepare.py --results example/results.json --tests example/tests.json \
+  --start 1700000000 --end 1700000010 example/shard-*.xml > request.json
+python3 prepare.py --results example/results-drift.json --tests example/tests.json \
+  --start 1700000000 --end 1700000010 example/shard-*.xml > drift-request.json
+```
+
+`request.json` has one passing result each for C101 and C102 and a skipped result for C103. The matching comparison has `matches: true`. The drift control is missing C102 and includes a second C101 result. Its row at the upper bound of the upload window is excluded. Compare with the [free two-shard response](https://junit-import-reconciler.defcronyke.workers.dev/example/shards).
+
+## Preview the live quote
+
+Preview the live quote with an unsigned POST. HTTP 402 should quote **0.02 USDC on Base**. This step submits the sanitized request and makes no payment.
+
+```sh
+curl -sS -w '\nHTTP %{http_code}\n' \
+  -H 'Content-Type: application/json' --data-binary @request.json \
+  https://junit-import-reconciler.defcronyke.workers.dev/v1/reconcile
+```
+
+To buy the comparison, use your approved x402 V2 client. See the [free two-shard example](https://junit-import-reconciler.defcronyke.workers.dev/example/shards) for the result format. In CI, use the result's `matches` field. A completed HTTP request can still report missing, extra, or unmapped cases.
+
+## Run a paid check
+
+On a trusted runner with an approved AgentCash wallet, the following makes a paid request capped at 0.02 USDC. Run it once for the batch and keep the receipt before retrying any uncertain request. Use a file-capable client for requests above 120,000 bytes, which can exceed a command-line argument limit.
+
+```sh
+set -eu
+test "$(wc -c < request.json)" -le 120000
+result=$(npx --yes agentcash@0.17.1 fetch \
+  'https://junit-import-reconciler.defcronyke.workers.dev/v1/reconcile' \
+  -m POST -H 'Content-Type: application/json' -b "$(cat request.json)" --format json \
+  --payment-protocol x402 --payment-network base --max-amount 0.02)
+printf '%s\n' "$result" | jq -e '
+  if .success == true and (.data.matches | type) == "boolean" then .data
+  else error("Expected a JUnit reconciliation result from AgentCash")
+  end'
+printf '%s\n' "$result" | jq -e '.data.matches == true' >/dev/null
+```

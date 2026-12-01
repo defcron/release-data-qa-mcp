@@ -45,7 +45,7 @@ Use these seller records to find the individual HTTP endpoints if your MCP clien
 
 ## Use in a release workflow
 
-- [Prepare TestRail and JUnit shard inputs](https://gist.github.com/defcron/befb2a6cc65b22c0f68a3f6945bce41a). The local adapter filters to your upload window and strips test names and logs. Its guide includes an optional paid comparison with a 0.02 USDC cap.
+- [Prepare TestRail and JUnit shard inputs](examples/testrail-ci). The local adapter filters to your upload window and strips test names and logs. The synthetic match and drift fixtures let you try it before using your own data. Its guide includes an optional paid comparison with a 0.02 USDC cap.
 - [Download the container release gate](https://container-image-release-check.defcronyke.workers.dev/ci/release-gate.sh). Prepare an OCI index comparison locally, or run the paid promotion check with a 0.03 USDC cap.
 - [Book a C$1,000 independent release review](https://container-image-release-check.defcronyke.workers.dev/team-review). Choose an image-index comparison or an ARM64 runtime acceptance check.
 
