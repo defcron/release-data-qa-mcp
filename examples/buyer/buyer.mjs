@@ -8,6 +8,7 @@ import { privateKeyToAccount } from 'viem/accounts';
 
 const endpoint = new URL('https://release-data-qa.defcronyke.workers.dev/mcp');
 const network = 'eip155:8453';
+const buyerAgent = 'ReleaseDataQA-Buyer/1.0';
 const baseUsdc = '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913';
 const merchant = '0x8cdcbcac0453b1e94aff0ddb552d409fea6b7f9f';
 const products = new Map([
@@ -71,10 +72,13 @@ function httpTransport(tool) {
   const [host, action] = products.get(tool);
   const origin = `https://${host}.defcronyke.workers.dev`;
   const resource = `${origin}/v1/${action}`;
-  const options = () => ({ redirect: 'error', signal: AbortSignal.timeout(20000) });
+  const options = headers => ({
+    redirect: 'error', signal: AbortSignal.timeout(20000),
+    headers: { 'User-Agent': buyerAgent, ...headers },
+  });
   const post = (args, headers) => fetch(resource, {
-    ...options(), method: 'POST', body: JSON.stringify(args),
-    headers: { 'Content-Type': 'application/json', ...headers },
+    ...options({ 'Content-Type': 'application/json', ...headers }),
+    method: 'POST', body: JSON.stringify(args),
   });
   return {
     async example() {
@@ -115,7 +119,9 @@ export async function main(cli = process.argv.slice(2)) {
   const client = new Client({ name: 'release-data-qa-buyer-example', version: '1.0.0' });
   const timeout = { timeout: 20000 };
   try {
-    const transport = new StreamableHTTPClientTransport(endpoint, { requestInit: { redirect: 'error' } });
+    const transport = new StreamableHTTPClientTransport(endpoint, {
+      requestInit: { redirect: 'error', headers: { 'User-Agent': buyerAgent } },
+    });
     await client.connect(transport, timeout);
     return await run(mode, tool, file, {
       async example() {

@@ -23,6 +23,7 @@ const quote = (overrides = {}) => ({
 test('HTTP rejects altered terms before sending a payment signature', async t => {
   const sent = t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(options.redirect, 'error');
+    assert.equal(options.headers['User-Agent'], 'ReleaseDataQA-Buyer/1.0');
     if (url === origin + '/example') return Response.json({ request });
     assert.equal(url, endpoint);
     assert.equal(options.headers['Payment-Signature'], undefined);
@@ -45,6 +46,7 @@ test('HTTP submits a single signed call and reads the settlement header', async 
   let signedCalls = 0;
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(options.redirect, 'error');
+    assert.equal(options.headers['User-Agent'], 'ReleaseDataQA-Buyer/1.0');
     if (url === origin + '/example') return Response.json({ request });
     assert.equal(url, endpoint);
     assert.equal(options.method, 'POST');
