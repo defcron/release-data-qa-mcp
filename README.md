@@ -24,6 +24,14 @@ This repository holds the public MCP Registry listing and its publishing workflo
 
 [Find this server in MCP Lantern](https://mcplantern.com/server/sub_0573b6813225), which checks the public Streamable HTTP endpoint.
 
+## Install the agent skill
+
+The [Release and Data QA skill](skills/release-data-qa/SKILL.md) helps an agent choose a comparison, get a free example, and use a quote to make an authorized payment.
+
+```sh
+npx skills add defcron/release-data-qa-mcp --skill release-data-qa
+```
+
 ## Try the buyer example
 
 Use Node.js 22 or later. The [buyer example](examples/buyer/buyer.mjs) supports Streamable HTTP MCP and direct x402 HTTP. Both can preview a quote without a wallet.
