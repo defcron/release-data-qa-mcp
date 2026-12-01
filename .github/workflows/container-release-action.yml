@@ -1,0 +1,25 @@
+name: Container release action smoke check
+
+on:
+  push:
+    paths:
+      - '.github/workflows/container-release-action.yml'
+      - 'actions/container-release-check/**'
+      - 'examples/buyer/**'
+      - 'examples/memship-oci/backend-request.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./actions/container-release-check
+        with:
+          request: examples/memship-oci/backend-request.json

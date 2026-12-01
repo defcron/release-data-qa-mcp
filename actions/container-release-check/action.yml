@@ -1,0 +1,33 @@
+name: Check container image platforms before promotion
+description: Preview a Base USDC quote or gate container promotion on a paid OCI index comparison.
+inputs:
+  request:
+    description: Path to the prepared JSON request with baseline and candidate indexes.
+    required: true
+  mode:
+    description: Use quote to preview or pay to authorize one 0.03 USDC Base comparison.
+    default: quote
+outputs:
+  ready:
+    description: true or false after a settled comparison.
+    value: ${{ steps.compare.outputs.ready }}
+  receipt:
+    description: Base transaction hash after a settled comparison.
+    value: ${{ steps.compare.outputs.receipt }}
+  report-path:
+    description: Local runner path to the settled result and receipt.
+    value: ${{ steps.compare.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+      with:
+        node-version: '22'
+        package-manager-cache: false
+    - name: Check the candidate index
+      id: compare
+      shell: bash
+      env:
+        OCI_REQUEST: ${{ inputs.request }}
+        COMPARE_MODE: ${{ inputs.mode }}
+      run: bash "$GITHUB_ACTION_PATH/run.sh"
