@@ -1,0 +1,53 @@
+name: Reconcile a TestRail CI upload
+description: Preview a quote or compare one TestRail upload against its JUnit shards.
+inputs:
+  results:
+    description: Path to all TestRail result rows for one run as a JSON array.
+    required: true
+  tests:
+    description: Path to TestRail test rows when a result has no case ID.
+    required: false
+  junit-directory:
+    description: Directory containing the JUnit shard XML files for this upload.
+    required: true
+  upload-start:
+    description: Inclusive upload start in Unix seconds.
+    required: true
+  upload-end:
+    description: Exclusive upload end in Unix seconds.
+    required: true
+  mode:
+    description: Use quote to preview or pay to authorize one 0.02 USDC Base comparison.
+    default: quote
+  skipped-status:
+    description: TestRail status ID for skipped results.
+    default: '4'
+outputs:
+  matches:
+    description: true or false after a settled comparison.
+    value: ${{ steps.compare.outputs.matches }}
+  receipt:
+    description: Base transaction hash after a settled comparison.
+    value: ${{ steps.compare.outputs.receipt }}
+  report-path:
+    description: Local runner path to the settled result and receipt.
+    value: ${{ steps.compare.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+      with:
+        node-version: '22'
+        package-manager-cache: false
+    - name: Compare TestRail with the JUnit shards
+      id: compare
+      shell: bash
+      env:
+        TESTRAIL_RESULTS: ${{ inputs.results }}
+        TESTRAIL_TESTS: ${{ inputs.tests }}
+        JUNIT_DIRECTORY: ${{ inputs.junit-directory }}
+        UPLOAD_START: ${{ inputs.upload-start }}
+        UPLOAD_END: ${{ inputs.upload-end }}
+        COMPARE_MODE: ${{ inputs.mode }}
+        SKIPPED_STATUS: ${{ inputs.skipped-status }}
+      run: bash "$GITHUB_ACTION_PATH/run.sh"

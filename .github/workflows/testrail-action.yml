@@ -1,0 +1,29 @@
+name: TestRail action smoke check
+
+on:
+  push:
+    paths:
+      - '.github/workflows/testrail-action.yml'
+      - 'actions/testrail-reconcile/**'
+      - 'examples/buyer/**'
+      - 'examples/testrail-ci/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./actions/testrail-reconcile
+        with:
+          results: examples/testrail-ci/example/results.json
+          tests: examples/testrail-ci/example/tests.json
+          junit-directory: examples/testrail-ci/example
+          upload-start: '1700000000'
+          upload-end: '1700000010'

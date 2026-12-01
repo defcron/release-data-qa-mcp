@@ -50,7 +50,7 @@ Each seller record identifies the exact paid POST route on Base. Check its Base 
 
 ## Use in a release workflow
 
-- [Prepare TestRail and JUnit shard inputs](examples/testrail-ci). The local adapter filters to your upload window and strips test names and logs. The synthetic match and drift fixtures let you try it before using your own data. Its guide includes an optional paid comparison with a 0.02 USDC cap.
+- [Prepare TestRail and JUnit shard inputs](examples/testrail-ci). The local adapter filters to your upload window and strips test names and logs. The synthetic match and drift fixtures let you try it before using your own data. Its guide includes a GitHub Action that previews the price or runs a paid release gate at 0.02 USDC.
 - [Replay a published tender deadline extension](examples/tender-deadline). See the source notice, the normalized deadline change, and the exact request for the 0.04 USDC comparison.
 - [Reconcile a published Base USDC receipt](examples/base-payout-receipt). Fetch a finalized receipt, preview the 0.05 USDC quote, and see a duplicate ledger row rejected.
 - [Download the container release gate](https://container-image-release-check.defcronyke.workers.dev/ci/release-gate.sh). Prepare an OCI index comparison locally, or run the paid promotion check with a 0.03 USDC cap. See the [Memship ARM64 example](examples/memship-oci) for digest-pinned inputs and the resulting promotion decision.

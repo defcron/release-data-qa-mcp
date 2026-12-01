@@ -38,6 +38,27 @@ curl -sS -w '\nHTTP %{http_code}\n' \
 
 To buy the comparison, use your approved x402 V2 client. See the [free two-shard example](https://junit-import-reconciler.defcronyke.workers.dev/example/shards) for the result format. In CI, use the result's `matches` field. A completed HTTP request can still report missing, extra, or unmapped cases.
 
+## Use the GitHub Action
+
+Run the action after every shard upload has finished and save the exports and JUnit files on the same runner. It uses the local adapter and checks the direct HTTP quote. The example defaults to quote mode and does not need a wallet.
+
+```yaml
+- name: Reconcile the TestRail upload
+  uses: defcron/release-data-qa-mcp/actions/testrail-reconcile@main
+  id: testrail
+  with:
+    results: artifacts/testrail-results.json
+    tests: artifacts/testrail-tests.json
+    junit-directory: artifacts/junit
+    upload-start: ${{ steps.upload.outputs.started_at }}
+    upload-end: ${{ steps.upload.outputs.finished_at }}
+    mode: quote
+```
+
+Pin the action to a reviewed commit before enabling payment. To turn it into a paid gate, set `mode: pay` and pass a dedicated Base buyer wallet key as `RELEASE_QA_BUYER_KEY` in that step's environment. Use a trusted workflow that cannot run with unreviewed pull-request code. Each paid invocation can spend 0.02 USDC. Set it up once per batch. The action refuses GitHub reruns in paid mode. Before launching a new run after an uncertain result, check the buyer wallet.
+
+A settled run sets `receipt`, `matches`, and `report-path`. A mismatch fails the step and leaves the report on the runner. If you need the report later, use a follow-up step with `if: always()` and the report path output. The report can contain TestRail case IDs.
+
 ## Run a paid check
 
 On a trusted runner with an approved AgentCash wallet, the following makes a paid request capped at 0.02 USDC. Run it once for the batch and keep the receipt before retrying any uncertain request. Use a file-capable client for requests above 120,000 bytes, which can exceed a command-line argument limit.
