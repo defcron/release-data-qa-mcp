@@ -65,4 +65,4 @@ Each seller record identifies the exact paid POST route on Base. Check its Base 
 
 ## Support the project
 
-If the examples or release checks help your team, [sponsor Jeremy Carter on GitHub](https://github.com/sponsors/defcron). Sponsorship helps fund upkeep of the example client, public test fixtures, and MCP Registry listing. Custom comparisons are billed per call at the prices above.
+Sponsorship funds maintenance of the example client, public test fixtures, and MCP Registry listing. [Sponsor Jeremy Carter](https://github.com/sponsors/defcron) or [sponsor gptenv](https://github.com/sponsors/gptenv) through GitHub Sponsors.
