@@ -36,6 +36,8 @@ The service domain provides a discovery manifest with a SHA-256 digest so the in
 
 ## Try the buyer example
 
+Choose **Preview live quote** on any card on the [service homepage](https://release-data-qa.defcronyke.workers.dev/) to see the live price and network in your browser. The preview works without a wallet.
+
 Use Node.js 22 or later. The [buyer example](examples/buyer/buyer.mjs) supports Streamable HTTP MCP and direct x402 HTTP. Both can preview a quote without a wallet.
 
 ```bash
