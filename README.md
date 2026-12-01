@@ -77,7 +77,7 @@ Each seller record identifies the exact paid POST route on Base. Check its Base 
 - [Book a C$1,000 independent release review](https://container-image-release-check.defcronyke.workers.dev/team-review). Choose an image-index comparison or an ARM64 runtime acceptance check. The image-index review also has an [800 USDC WURK checkout](https://wurk.fun/store/3f7bb1b8-f7d9-4de2-8c2c-653363b2680a).
 - [Book a C$1,000 Find a Tender watch setup](https://tender-addendum-tracker.defcronyke.workers.dev/team-review). Get a repeatable check for up to three public procurements. A [WURK option](https://wurk.fun/store/f99c0a55-15ae-48cc-8b9a-3c8960db9be3) is available in USDC.
 - [Book a C$1,000 Base USDC payout review](https://stablecoin-payout-reconciler.defcronyke.workers.dev/team-review). Reconcile one finalized batch of up to 200 expected rows. The [WURK escrow option](https://wurk.fun/store/80dbf69a-be8b-4309-9dcf-86173458c168) lists a US$1,000 checkout price.
-- [Book a C$1,000 MusicXML export review](https://musicxml-roundtrip-check.defcronyke.workers.dev/team-review). Validate one exporter build against one notation editor with up to three short scores. An existing [one-score USDC option](https://wurk.fun/store/c08cf3a9-acd7-45b3-b148-c7863e0710e0) is also available.
+- [Book a C$1,000 MusicXML export review](https://musicxml-roundtrip-check.defcronyke.workers.dev/team-review). Validate one exporter build against one notation editor with up to three short scores. The [WURK checkout](https://wurk.fun/store/111d2a49-3483-4394-8578-e54104575351) quotes 800 USDC for the full review.
 
 ## Support the project
 
