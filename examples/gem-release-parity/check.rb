@@ -48,15 +48,17 @@ rescue ArgumentError, IOError, SystemCallError, SocketError, Timeout::Error, Ope
   { url: url, status: "retrieval-error", http_status: status, error: error.message }
 end
 
-filename, expected, extra = ARGV
-unless filename && filename.match?(/\A[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}-[0-9][a-zA-Z0-9._-]{0,95}\.gem\z/) &&
-    expected && expected.match?(/\A[0-9a-fA-F]{64}\z/) && extra.nil?
-  warn "Usage: ruby check.rb package-version[-platform].gem EXPECTED_SHA256"
-  exit 2
-end
+if $PROGRAM_NAME == __FILE__
+  filename, expected, extra = ARGV
+  unless filename && filename.match?(/\A[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}-[0-9][a-zA-Z0-9._-]{0,95}\.gem\z/) &&
+      expected && expected.match?(/\A[0-9a-fA-F]{64}\z/) && extra.nil?
+    warn "Usage: ruby check.rb package-version[-platform].gem EXPECTED_SHA256"
+    exit 2
+  end
 
-expected = expected.downcase
-results = REGISTRIES.map { |registry| check_package(registry + filename, expected) }
-puts JSON.pretty_generate(package: filename, expected_sha256: expected, results: results)
-exit 2 if results.any? { |result| result[:status] == "retrieval-error" }
-exit(results.all? { |result| result[:status] == "matched" } ? 0 : 1)
+  expected = expected.downcase
+  results = REGISTRIES.map { |registry| check_package(registry + filename, expected) }
+  puts JSON.pretty_generate(package: filename, expected_sha256: expected, results: results)
+  exit 2 if results.any? { |result| result[:status] == "retrieval-error" }
+  exit(results.all? { |result| result[:status] == "matched" } ? 0 : 1)
+end

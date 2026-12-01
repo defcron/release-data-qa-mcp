@@ -16,3 +16,7 @@ ruby check.rb rack-3.2.6.gem 5ed78e1f73b2e25679bec7d45ee2d4483cc4146eb1be0264fc4
 ```
 
 [Bundler lockfile checksum documentation](https://guides.rubygems.org/gemfile-lock/)
+
+## Offline checks
+
+Run `ruby check_test.rb` with Minitest installed. The synthetic responses cover a matching package, changed bytes, a missing package, a truncated response, an oversized declared body, and a redirect. The tests require no network access. The public Rack example exercises both actual registries separately.
