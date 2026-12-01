@@ -1,0 +1,40 @@
+name: Gem release parity smoke check
+
+on:
+  push:
+    paths:
+      - '.github/workflows/gem-release-parity.yml'
+      - 'examples/gem-release-parity/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: examples/gem-release-parity
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@ac793fdd38cc468a4dd57246fa9d0e868aba9085
+        with:
+          ruby-version: '3.3'
+      - name: Run offline checks
+        run: |
+          gem install minitest --version 5.25.5 --no-document
+          ruby check_test.rb
+      - name: Compare the public Rack package against the documented hash
+        run: |
+          ruby check.rb rack-3.2.6.gem 5ed78e1f73b2e25679bec7d45ee2d4483cc4146eb1be0264fc4d94cb5ef212c2 | tee gem-release-parity.json
+      - name: Publish the comparison report
+        if: ${{ !cancelled() && hashFiles('examples/gem-release-parity/gem-release-parity.json') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gem-release-parity
+          path: examples/gem-release-parity/gem-release-parity.json
+          if-no-files-found: error

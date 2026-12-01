@@ -20,3 +20,7 @@ ruby check.rb rack-3.2.6.gem 5ed78e1f73b2e25679bec7d45ee2d4483cc4146eb1be0264fc4
 ## Offline checks
 
 Run `ruby check_test.rb` with Minitest installed. The synthetic responses cover a matching package, changed bytes, a missing package, a truncated response, an oversized declared body, and a redirect. The tests require no network access. The public Rack example exercises both actual registries separately.
+
+## GitHub Actions
+
+The [smoke workflow](../../.github/workflows/gem-release-parity.yml) runs the offline tests and uploads a JSON report from the public comparison. To use the check in your own release workflow, record the SHA-256 of your approved build before publishing. Run the comparison after both registries should have the exact file, using that recorded hash. The public workflow pins the hash given in the Bundler guide.
