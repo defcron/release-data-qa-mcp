@@ -1,0 +1,14 @@
+{
+  "ocid": "ocds-h6vhtk-058b46",
+  "before_release": "050169-2025",
+  "after_release": "058584-2025",
+  "material_changes": true,
+  "changes": [
+    {
+      "field": "tenderPeriod.endDate",
+      "before": "2025-09-24T11:00:00.000Z",
+      "after": "2025-10-01T11:00:00.000Z"
+    }
+  ],
+  "documents": []
+}

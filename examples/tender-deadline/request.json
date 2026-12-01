@@ -1,0 +1,22 @@
+{
+  "before": {
+    "ocid": "ocds-h6vhtk-058b46",
+    "id": "050169-2025",
+    "tender": {
+      "title": "Provision of Ambient Roadside Media Advertising",
+      "tenderPeriod": {
+        "endDate": "2025-09-24T12:00:00+01:00"
+      }
+    }
+  },
+  "after": {
+    "ocid": "ocds-h6vhtk-058b46",
+    "id": "058584-2025",
+    "tender": {
+      "title": "Provision of Ambient Roadside Media Advertising",
+      "tenderPeriod": {
+        "endDate": "2025-10-01T12:00:00+01:00"
+      }
+    }
+  }
+}
