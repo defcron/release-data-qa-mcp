@@ -61,6 +61,8 @@ Choose **Preview live quote** on any card on the [service homepage](https://rele
 
 Use Node.js 22 or later. The [buyer example](examples/buyer/buyer.mjs) supports Streamable HTTP MCP and direct x402 HTTP. Both can preview a quote without a wallet.
 
+The [versioned buyer download](https://github.com/defcron/release-data-qa-mcp/releases/latest) includes the client, dependency lockfile, and a SHA-256 checksum.
+
 ```bash
 cd examples/buyer
 npm ci
