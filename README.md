@@ -24,6 +24,8 @@ Lumière PayCheck independently paid for and verified delivery from all five HTT
 
 The [Agent Tools MCP card](https://agent-tools.cloud/mcp/servers/release-and-data-qa) checks discovery and health. MCP payment quotes are returned by tool calls and can be previewed with the buyer example below. For HTTP x402, use the individual verified routes in the table.
 
+SarnAI indexes the [MCP discovery endpoint](https://board.sarnai.dev/listings/5e4de808-8859-40e5-9a26-cb16d52255f7), the [Stablecoin Payout Reconciler](https://board.sarnai.dev/listings/6275ab5d-ab7a-49c1-bf38-0308c991b7f7), and the [Tender Addendum Tracker](https://board.sarnai.dev/listings/afa4ffb1-902f-4698-9985-a1a27452ba67). Each paid listing includes its exact POST endpoint, worked example, Base USDC terms, and browser checkout.
+
 The [Glama connector](https://glama.ai/mcp/connectors/io.github.defcron/release-data-qa) lists all five comparison tools and the free `get_example` tool. Use the free tool to preview a worked input, then use the buyer example or an x402-capable HTTP client when you are ready to pay for your own comparison.
 
 Use redacted inputs. Send support questions to [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
