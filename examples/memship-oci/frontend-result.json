@@ -1,0 +1,26 @@
+{
+  "ready": false,
+  "added": [],
+  "removed": [],
+  "missing_required": [
+    "linux/arm64"
+  ],
+  "digest_changes": [
+    {
+      "platform": "linux/amd64",
+      "before": "sha256:b519cad85f77afc1ec863bde4e2879534a86c29b0c32b493da14420cd99ea5ba",
+      "after": "sha256:0d3fa4cf2d31596c56381c7c626c519416da574b770fd674f4a000794099235a"
+    }
+  ],
+  "ambiguous": [],
+  "descriptors": {
+    "baseline": {
+      "attestations": 1,
+      "unresolved": 0
+    },
+    "candidate": {
+      "attestations": 1,
+      "unresolved": 0
+    }
+  }
+}
