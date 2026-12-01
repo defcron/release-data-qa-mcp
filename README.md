@@ -4,13 +4,15 @@ Connect an MCP client to `https://release-data-qa.defcronyke.workers.dev/mcp` us
 
 Custom comparisons use x402 V2 and USDC on Base. Your MCP client must support x402 payments to make a paid call.
 
-| MCP tool | What it checks | Free worked example | USDC per call |
-|---|---|---|---:|
-| `reconcile_junit` | Missing or duplicate TestRail results across CI shards | [Missing shard](https://junit-import-reconciler.defcronyke.workers.dev/example/shards) | 0.02 |
-| `compare_container_indexes` | Missing platforms, ambiguous descriptors, and digest changes before release promotion | [Container image comparison](https://container-image-release-check.defcronyke.workers.dev/example) | 0.03 |
-| `reconcile_base_usdc` | Differences between an intended payout ledger and Base USDC receipt logs | [Payout comparison](https://stablecoin-payout-reconciler.defcronyke.workers.dev/example) | 0.05 |
-| `compare_tender_notices` | Changes such as a new deadline between two notice records | [Tender deadline extension](https://tender-addendum-tracker.defcronyke.workers.dev/example/notice-rows) | 0.04 |
-| `compare_musicxml` | Differences in notes, timing, voices, and key signatures between two scores | [Missing key signature](https://musicxml-roundtrip-check.defcronyke.workers.dev/example/key-signature) | 0.04 |
+| MCP tool | What it checks | Free worked example | USDC per call | Agent Tools HTTP listing |
+|---|---|---|---:|---|
+| `reconcile_junit` | Missing or duplicate TestRail results across CI shards | [Missing shard](https://junit-import-reconciler.defcronyke.workers.dev/example/shards) | 0.02 | [HTTP route](https://agent-tools.cloud/services/junit-import-reconciler-defcronyke-workers-dev-sub3427) |
+| `compare_container_indexes` | Missing platforms, ambiguous descriptors, and digest changes before release promotion | [Container image comparison](https://container-image-release-check.defcronyke.workers.dev/example) | 0.03 | [HTTP route](https://agent-tools.cloud/services/container-image-release-check-defcronyke-workers-dev-sub3428) |
+| `reconcile_base_usdc` | Differences between an intended payout ledger and Base USDC receipt logs | [Payout comparison](https://stablecoin-payout-reconciler.defcronyke.workers.dev/example) | 0.05 | [HTTP route](https://agent-tools.cloud/services/stablecoin-payout-reconciler-defcronyke-workers-dev-sub3429) |
+| `compare_tender_notices` | Changes such as a new deadline between two notice records | [Tender deadline extension](https://tender-addendum-tracker.defcronyke.workers.dev/example/notice-rows) | 0.04 | [HTTP route](https://agent-tools.cloud/services/tender-addendum-tracker-defcronyke-workers-dev-sub3430) |
+| `compare_musicxml` | Differences in notes, timing, voices, and key signatures between two scores | [Missing key signature](https://musicxml-roundtrip-check.defcronyke.workers.dev/example/key-signature) | 0.04 | [HTTP route](https://agent-tools.cloud/services/musicxml-roundtrip-check-defcronyke-workers-dev-sub3431) |
+
+The [Agent Tools MCP card](https://agent-tools.cloud/mcp/servers/release-and-data-qa) checks discovery and health. MCP payment quotes are returned by tool calls and can be previewed with the buyer example below. For HTTP x402, use the individual verified routes in the table.
 
 Use redacted inputs. Send support questions to [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
 
