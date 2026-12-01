@@ -2,6 +2,8 @@
 
 Connect an MCP client to `https://release-data-qa.defcronyke.workers.dev/mcp` using Streamable HTTP. Start with the free `get_example` tool for a worked request and result.
 
+[Open the service homepage](https://release-data-qa.defcronyke.workers.dev/) to browse the five free examples and current review offers.
+
 Custom comparisons use x402 V2 and USDC on Base. Your MCP client must support x402 payments to make a paid call.
 
 | MCP tool | What it checks | Free worked example | USDC per call | Agent Tools HTTP listing |
