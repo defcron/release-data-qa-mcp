@@ -56,6 +56,7 @@ Each seller record identifies the exact paid POST route on Base. Check its Base 
 - [Download the container release gate](https://container-image-release-check.defcronyke.workers.dev/ci/release-gate.sh). Prepare an OCI index comparison locally, or run the paid promotion check with a 0.03 USDC cap. See the [Memship ARM64 example](examples/memship-oci) for digest-pinned inputs and the resulting promotion decision.
 - [Book a C$1,000 TestRail CI pilot](https://junit-import-reconciler.defcronyke.workers.dev/team-review). Get an evidence report, a reusable CI command, and one retest for one rollout. An [800 USDC WURK checkout](https://wurk.fun/store/de168796-3c92-42f9-b41c-3b3a6e2b5c24) is also available.
 - [Book a C$1,000 independent release review](https://container-image-release-check.defcronyke.workers.dev/team-review). Choose an image-index comparison or an ARM64 runtime acceptance check. The image-index review also has an [800 USDC WURK checkout](https://wurk.fun/store/3f7bb1b8-f7d9-4de2-8c2c-653363b2680a).
+- [Book a C$1,000 MusicXML export review](https://musicxml-roundtrip-check.defcronyke.workers.dev/team-review). Validate one exporter build against one notation editor with up to three short scores. An existing [one-score USDC option](https://wurk.fun/store/c08cf3a9-acd7-45b3-b148-c7863e0710e0) is also available.
 
 ## Support the project
 
