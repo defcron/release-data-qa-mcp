@@ -33,6 +33,8 @@ node buyer.mjs --quote reconcile_junit
 
 For a custom comparison, add the path to a local JSON request file after the tool name. The quote command checks the advertised amount, Base chain, USDC contract, receiving address and selected tool. The service validates custom inputs during the paid call.
 
+For HTTP clients, `get_example` also returns `http.url`, `http.method`, and `http.content_type`. Send the same request object to that URL with an x402-capable HTTP client. An unsigned POST returns the quote before you decide whether to sign.
+
 To submit a paid call, configure a dedicated buyer wallet locally and supply its key through `RELEASE_QA_BUYER_KEY`. Then run `node buyer.mjs --pay reconcile_junit request.json`. Omitting `request.json` pays to run the synthetic example. The command signs one payment and prints the comparison and receipt if settlement succeeds. If the call times out or returns no receipt, check the buyer wallet before retrying.
 
 ## Buy via Agent402
