@@ -4,13 +4,13 @@ Connect an MCP client to `https://release-data-qa.defcronyke.workers.dev/mcp` us
 
 Custom comparisons use x402 V2 and USDC on Base. Your MCP client must support x402 payments to make a paid call.
 
-| Tool | USDC per call |
-|---|---:|
-| `reconcile_junit` | 0.02 |
-| `compare_container_indexes` | 0.03 |
-| `reconcile_base_usdc` | 0.05 |
-| `compare_tender_notices` | 0.04 |
-| `compare_musicxml` | 0.04 |
+| MCP tool | What it checks | Free worked example | USDC per call |
+|---|---|---|---:|
+| `reconcile_junit` | Missing or duplicate TestRail results across CI shards | [Missing shard](https://junit-import-reconciler.defcronyke.workers.dev/example/shards) | 0.02 |
+| `compare_container_indexes` | Missing platforms, ambiguous descriptors, and digest changes before release promotion | [Container image comparison](https://container-image-release-check.defcronyke.workers.dev/example) | 0.03 |
+| `reconcile_base_usdc` | Differences between an intended payout ledger and Base USDC receipt logs | [Payout comparison](https://stablecoin-payout-reconciler.defcronyke.workers.dev/example) | 0.05 |
+| `compare_tender_notices` | Changes such as a new deadline between two notice records | [Tender deadline extension](https://tender-addendum-tracker.defcronyke.workers.dev/example/notice-rows) | 0.04 |
+| `compare_musicxml` | Differences in notes, timing, voices, and key signatures between two scores | [Missing key signature](https://musicxml-roundtrip-check.defcronyke.workers.dev/example/key-signature) | 0.04 |
 
 Use redacted inputs. Send support questions to [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
 
@@ -40,6 +40,12 @@ Use these seller records to find the individual HTTP endpoints if your MCP clien
 - [Stablecoin Payout Reconciler](https://agent402.tools/api/index?seller=https%3A%2F%2Fstablecoin-payout-reconciler.defcronyke.workers.dev)
 - [Tender Addendum Tracker](https://agent402.tools/api/index?seller=https%3A%2F%2Ftender-addendum-tracker.defcronyke.workers.dev)
 - [MusicXML Round-Trip Check](https://agent402.tools/api/index?seller=https%3A%2F%2Fmusicxml-roundtrip-check.defcronyke.workers.dev)
+
+## Use in a release workflow
+
+- [Prepare TestRail and JUnit shard inputs](https://gist.github.com/defcron/befb2a6cc65b22c0f68a3f6945bce41a). The local adapter filters to your upload window and strips test names and logs. Its guide includes an optional paid comparison with a 0.02 USDC cap.
+- [Download the container release gate](https://container-image-release-check.defcronyke.workers.dev/ci/release-gate.sh). Prepare an OCI index comparison locally, or run the paid promotion check with a 0.03 USDC cap.
+- [Book a C$1,000 independent release review](https://container-image-release-check.defcronyke.workers.dev/team-review). Choose an image-index comparison or an ARM64 runtime acceptance check.
 
 ## Support the project
 
