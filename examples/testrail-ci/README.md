@@ -53,6 +53,8 @@ To buy the comparison, use your approved x402 V2 client. See the [free two-shard
 
 ## Use the GitHub Action
 
+The [standalone gptenv Action](https://github.com/gptenv/testrail-junit-reconcile-action/releases/tag/v1.0.0) provides a versioned entry point for the workflow below.
+
 Run the action after every shard upload has finished and save the exports and JUnit files on the same runner. It uses the local adapter and checks the direct HTTP quote. The example defaults to quote mode and does not need a wallet.
 
 ```yaml
