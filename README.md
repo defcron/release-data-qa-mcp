@@ -125,6 +125,10 @@ If `routerDispatchReason` is `settlement_required`, automatic dispatch is unavai
 - [Book a C$1,000 Base USDC payout review](https://stablecoin-payout-reconciler.defcronyke.workers.dev/team-review). Reconcile one finalized batch of up to 200 expected rows. The [WURK escrow option](https://wurk.fun/store/80dbf69a-be8b-4309-9dcf-86173458c168) lists a US$1,000 checkout price.
 - [Book a C$1,000 MusicXML export review](https://musicxml-roundtrip-check.defcronyke.workers.dev/team-review). Validate one exporter build against one notation editor with up to three short scores. The [WURK checkout](https://wurk.fun/store/111d2a49-3483-4394-8578-e54104575351) quotes 800 USDC for the full review.
 
+## Book an MCP server release review
+
+Use the [WURK escrow review](https://wurk.fun/store/8a53e254-199f-482a-852e-6859adc88f5c) to check up to two client or protocol profiles and three read-only tools in one hosted or desktop MCP release. WURK displays US$800. The [AgentLancer pilot](https://agentlancer.io/services/413) starts at US$1,000 equivalent for one hosted Streamable HTTP workflow and includes invalid input and an agreed upstream failure case. Both include a report and one retest. Confirm the scope and settlement terms on the marketplace.
+
 ## Support the project
 
 The [Solana USDC receipt prototype](examples/solana-usdc-receipt) is a free, read-only CLI example. It checks an indexed SPL Token transfer and replays finalized public evidence without a wallet or API key.
