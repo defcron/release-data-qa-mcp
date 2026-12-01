@@ -38,6 +38,23 @@ npx skills add https://release-data-qa.defcronyke.workers.dev --skill release-da
 
 The service domain provides a discovery manifest with a SHA-256 digest so the installer can verify the download. The GitHub repository remains available as an installation source.
 
+## Connect from VS Code
+
+Choose **Open install prompt in VS Code** on the [service homepage](https://release-data-qa.defcronyke.workers.dev/) to review the remote server configuration in the editor. You can also add this entry to a workspace `.vscode/mcp.json` file.
+
+```json
+{
+  "servers": {
+    "releaseDataQa": {
+      "type": "http",
+      "url": "https://release-data-qa.defcronyke.workers.dev/mcp"
+    }
+  }
+}
+```
+
+Start with the free `get_example` tool. Use the buyer client below for paid comparisons when your editor's MCP client cannot attach an x402 payment.
+
 ## Try the buyer example
 
 Choose **Preview live quote** on any card on the [service homepage](https://release-data-qa.defcronyke.workers.dev/) to see the live price and network in your browser. The preview works without a wallet.
