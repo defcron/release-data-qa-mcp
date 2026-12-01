@@ -1,0 +1,42 @@
+name: Tender notice action smoke check
+
+on:
+  push:
+    paths:
+      - '.github/workflows/tender-notice-action.yml'
+      - 'actions/tender-notice-check/**'
+      - 'examples/buyer/**'
+      - 'examples/tender-deadline/watch-find-a-tender.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./actions/tender-notice-check
+        id: first
+        with:
+          ocid: ocds-h6vhtk-058b46
+          reviewed-notice: '050169-2025'
+      - uses: ./actions/tender-notice-check
+        id: reviewed
+        with:
+          ocid: ocds-h6vhtk-058b46
+          reviewed-notice: '058584-2025'
+      - name: Verify quote and no-change outputs
+        shell: bash
+        env:
+          FIRST: ${{ steps.first.outputs.status }}
+          NOTICE: ${{ steps.first.outputs.next-notice }}
+          REVIEWED: ${{ steps.reviewed.outputs.status }}
+        run: |
+          test "$FIRST" = quote_returned
+          test "$NOTICE" = 058584-2025
+          test "$REVIEWED" = no_newer_tender_notice

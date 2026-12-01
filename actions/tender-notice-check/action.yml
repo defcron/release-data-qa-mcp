@@ -1,0 +1,44 @@
+name: Check the next Find a Tender notice
+description: Find the next tender notice and verify a price quote or buy one approved comparison.
+inputs:
+  ocid:
+    description: Find a Tender procurement identifier.
+    required: true
+  reviewed-notice:
+    description: Last reviewed tender notice ID.
+    required: true
+  mode:
+    description: Use quote for an unsigned check or pay for one approved 0.04 USDC comparison.
+    default: quote
+  approved-notice:
+    description: Exact next notice ID that the buyer approved for paid mode.
+    required: false
+outputs:
+  status:
+    description: no_newer_tender_notice, quote_returned, or settlement_reported.
+    value: ${{ steps.check.outputs.status }}
+  next-notice:
+    description: Next chronological notice ID when available.
+    value: ${{ steps.check.outputs.next-notice }}
+  receipt:
+    description: Base transaction hash after settlement.
+    value: ${{ steps.check.outputs.receipt }}
+  report-path:
+    description: Local runner path to the settled comparison and receipt.
+    value: ${{ steps.check.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+      with:
+        node-version: '22'
+        package-manager-cache: false
+    - name: Check the published tender history
+      id: check
+      shell: bash
+      env:
+        TENDER_OCID: ${{ inputs.ocid }}
+        TENDER_REVIEWED_NOTICE: ${{ inputs.reviewed-notice }}
+        COMPARE_MODE: ${{ inputs.mode }}
+        TENDER_APPROVED_NOTICE: ${{ inputs.approved-notice }}
+      run: bash "$GITHUB_ACTION_PATH/run.sh"
