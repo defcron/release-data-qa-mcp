@@ -6,6 +6,8 @@ Connect an MCP client to `https://release-data-qa.defcronyke.workers.dev/mcp` us
 
 [Open the service homepage](https://release-data-qa.defcronyke.workers.dev/) to browse the five free examples and current review offers.
 
+To find a team review from an agent, read `team_review` in the free `get_example` response. It gives the direct CAD offer and the matching WURK escrow listing. Check the booking scope and current checkout terms before placing an order.
+
 Custom comparisons use x402 V2 and USDC on Base. Your MCP client must support x402 payments to make a paid call.
 
 | MCP tool | What it checks | Free worked example | USDC per call | Agent Tools HTTP listing |
