@@ -20,6 +20,8 @@ Custom comparisons use x402 V2 and USDC on Base. Your MCP client must support x4
 
 The [HTTP payment catalog](https://release-data-qa.defcronyke.workers.dev/.well-known/x402) lists the five exact POST URLs, synthetic request bodies, prices, standalone OpenAPI specs, and browser checkout links. Use the individual OpenAPI links for clients that discover APIs from OpenAPI.
 
+Lumière PayCheck independently paid for and verified delivery from all five HTTP tools on Base. Each earned an A grade, and PayAI Bazaar lists the exact paid routes. Open the signed paid-delivery receipt on each tool card to verify the route, price, and result. [Storefront and signed receipts](https://release-data-qa.defcronyke.workers.dev/)
+
 The [Agent Tools MCP card](https://agent-tools.cloud/mcp/servers/release-and-data-qa) checks discovery and health. MCP payment quotes are returned by tool calls and can be previewed with the buyer example below. For HTTP x402, use the individual verified routes in the table.
 
 The [Glama connector](https://glama.ai/mcp/connectors/io.github.defcron/release-data-qa) lists all five comparison tools and the free `get_example` tool. Use the free tool to preview a worked input, then use the buyer example or an x402-capable HTTP client when you are ready to pay for your own comparison.
