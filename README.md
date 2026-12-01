@@ -55,9 +55,13 @@ Choose **Open install prompt in VS Code** on the [service homepage](https://rele
 
 Start with the free `get_example` tool. Use the buyer client below for paid comparisons when your editor's MCP client cannot attach an x402 payment.
 
-## Try the buyer example
+## Pay with a browser wallet
 
 Choose **Preview live quote** on any card on the [service homepage](https://release-data-qa.defcronyke.workers.dev/) to see the live price and network in your browser. The preview works without a wallet.
+
+Choose **Pay with a browser wallet** to load a synthetic example or paste your own redacted request. Check the price and recipient, then approve one USDC payment in your connected wallet on Base. The page shows the comparison and a Base transaction link after settlement. If the signed request has an uncertain outcome, check your wallet before retrying. [Try the JUnit checkout](https://release-data-qa.defcronyke.workers.dev/buy/reconcile_junit)
+
+## Try the buyer example
 
 Use Node.js 22 or later. The [buyer example](examples/buyer/buyer.mjs) supports Streamable HTTP MCP and direct x402 HTTP. Both can preview a quote without a wallet.
 
