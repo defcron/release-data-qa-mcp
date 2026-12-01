@@ -1,0 +1,16 @@
+{
+  "matches": false,
+  "expected_count": 2,
+  "matched_count": 1,
+  "matched_amount_micros": "10000",
+  "findings": [
+    {
+      "reference": "second-ledger-line",
+      "codes": [
+        "matching_usdc_transfer_missing"
+      ],
+      "observed": null
+    }
+  ],
+  "extra_transfers": []
+}
