@@ -83,9 +83,20 @@ Add `--http` before the mode to use the product’s pinned x402 HTTP endpoint. T
 
 To submit a paid call, configure a dedicated buyer wallet locally and supply its key through `RELEASE_QA_BUYER_KEY`. Then run `node buyer.mjs --pay reconcile_junit request.json` for MCP or `node buyer.mjs --http --pay reconcile_junit request.json` for direct HTTP. Omitting `request.json` pays to run the synthetic example. The command signs one payment and prints the comparison and receipt if settlement succeeds. If the call times out or returns no receipt, check the buyer wallet before retrying.
 
-## Buy via Agent402
+## Find a comparison in Agent402
 
-Each seller record identifies the exact paid POST route on Base. Check its Base dispatch status before routing through Agent402. If the tool shows `executeViaCallableNow: true`, review the quoted total, including any routing fee, before authorizing payment. If your client can pay the service directly, use the HTTP quote command above to see the service price.
+Use Agent402's external-seller router to search by task. Its `/api/find` result rows cover Agent402's own catalogue. This read-only example selects the exact Base payout comparison from the external router.
+
+```sh
+curl -fsS --get https://agent402.tools/api/route \
+  --data-urlencode 'q=reconcile Base USDC payout batch expected ledger against receipt transfers' \
+  --data-urlencode 'include=external' |
+  jq -e '.results[] | select(.method == "POST" and
+    .url == "https://stablecoin-payout-reconciler.defcronyke.workers.dev/v1/reconcile") |
+    {url, price, routerDispatchReason, executeViaCallableNow, executeViaLane}'
+```
+
+If `routerDispatchReason` is `settlement_required`, automatic dispatch is unavailable for that route. A result with `executeViaCallableNow: true` can still expose a separate execution option. To pay the service directly, start with `node buyer.mjs --http --quote reconcile_base_usdc` or [open the payout checkout](https://release-data-qa.defcronyke.workers.dev/buy/reconcile_base_usdc). Review the live quote and any routing fee before choosing a payment path.
 
 - [JUnit Import Reconciler](https://agent402.tools/api/index?seller=https%3A%2F%2Fjunit-import-reconciler.defcronyke.workers.dev)
 - [Container Image Release Check](https://agent402.tools/api/index?seller=https%3A%2F%2Fcontainer-image-release-check.defcronyke.workers.dev)

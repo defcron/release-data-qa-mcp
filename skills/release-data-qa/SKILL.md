@@ -23,6 +23,8 @@ Use the selected tool schema and example. Preserve the evidence needed for the c
 
 Use the [service homepage](https://release-data-qa.defcronyke.workers.dev/) to find input-preparation helpers. The [buyer guide](https://github.com/defcron/release-data-qa-mcp#try-the-buyer-example) covers both MCP and direct HTTP.
 
+If you found a tool through Agent402, match its exact paid POST URL to the [service catalogue](https://release-data-qa.defcronyke.workers.dev/.well-known/x402). If automatic dispatch requires a prior settlement, use the catalogue's browser checkout or preview the direct HTTP quote with the buyer client below. Check the live terms before requesting payment authorization.
+
 ## Preview and pay
 
 1. Preview the quote on the exact tool and request. The direct HTTP route returns HTTP 402 for an unsigned request. Verify the fixed amount, native USDC on Base (`eip155:8453`), recipient, and resource using the buyer client or an equivalent x402 V2 client. The quote alone does not establish that the comparison request is valid.
