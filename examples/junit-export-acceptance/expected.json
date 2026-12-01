@@ -1,0 +1,9 @@
+{
+  "exit": 1,
+  "cases": [
+    {"suite": "checkout.spec", "name": "accepts a valid order", "outcome": "passed"},
+    {"suite": "checkout.spec", "name": "rejects missing currency", "outcome": "failure"},
+    {"suite": "checkout.spec", "name": "checks optional invoice export", "outcome": "skipped"},
+    {"suite": "checkout.spec", "name": "retries transient checkout", "outcome": "passed"}
+  ]
+}

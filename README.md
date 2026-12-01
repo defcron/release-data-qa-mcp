@@ -64,6 +64,7 @@ Each seller record identifies the exact paid POST route on Base. Check its Base 
 
 ## Use in a release workflow
 
+- [Check a JUnit export after a failing run](examples/junit-export-acceptance). Validate the expected per-case results and ensure the report is retained when a CI exporter exits with a test failure.
 - [Prepare TestRail and JUnit shard inputs](examples/testrail-ci). The local adapter filters to your upload window and strips test names and logs. The synthetic match and drift fixtures let you try it before using your own data. Its guide includes a GitHub Action that previews the price or runs a paid release gate at 0.02 USDC.
 - [Replay a published tender deadline extension](examples/tender-deadline). See the source notice, the exact 0.04 USDC request, and a helper that prepares comparisons as new Find a Tender notices appear.
 - [Reconcile a published Base USDC receipt](examples/base-payout-receipt). Fetch a finalized receipt, preview the 0.05 USDC quote, and see a duplicate ledger row rejected.

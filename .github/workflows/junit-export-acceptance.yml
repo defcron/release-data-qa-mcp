@@ -1,0 +1,44 @@
+name: JUnit export acceptance smoke check
+
+on:
+  push:
+    paths:
+      - '.github/workflows/junit-export-acceptance.yml'
+      - 'examples/junit-export-acceptance/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  failed-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Simulate an exporter writing JUnit before exit 1
+        id: export
+        continue-on-error: true
+        run: |
+          cp examples/junit-export-acceptance/junit.xml "$RUNNER_TEMP/junit.xml"
+          printf 'cli_exit=1\n' >> "$GITHUB_OUTPUT"
+          exit 1
+      - name: Confirm that the failed step left a valid report
+        if: always()
+        env:
+          EXPORT_OUTCOME: ${{ steps.export.outcome }}
+          CLI_EXIT: ${{ steps.export.outputs.cli_exit }}
+        run: |
+          test "$EXPORT_OUTCOME" = failure
+          python3 examples/junit-export-acceptance/check.py "$RUNNER_TEMP/junit.xml" \
+            examples/junit-export-acceptance/expected.json --cli-exit "$CLI_EXIT"
+      - name: Retain the synthetic report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: synthetic-junit-after-exit-1
+          path: ${{ runner.temp }}/junit.xml
+          if-no-files-found: error
+          retention-days: 1
