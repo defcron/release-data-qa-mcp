@@ -40,7 +40,7 @@ To submit a paid call, configure a dedicated buyer wallet locally and supply its
 
 ## Buy via Agent402
 
-Use these seller records to find the individual HTTP endpoints if your MCP client does not support x402. Each record identifies its paid POST route on Base. Open the listing or use the free worked example before submitting a paid request with an x402-capable client.
+Each seller record identifies the exact paid POST route on Base. Check its Base dispatch status before routing through Agent402. If the tool shows `executeViaCallableNow: true`, review the quoted total, including any routing fee, before authorizing payment. If your client can pay the service directly, use the HTTP quote command above to see the service price.
 
 - [JUnit Import Reconciler](https://agent402.tools/api/index?seller=https%3A%2F%2Fjunit-import-reconciler.defcronyke.workers.dev)
 - [Container Image Release Check](https://agent402.tools/api/index?seller=https%3A%2F%2Fcontainer-image-release-check.defcronyke.workers.dev)
