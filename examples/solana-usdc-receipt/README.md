@@ -21,3 +21,7 @@ The [public example transaction](https://explorer.solana.com/tx/5o8SNb6CaQhVbHpe
 Omitting the indexes returns only net balance evidence. The indexed mode also checks the program, mint, source, recipient and amount. Both modes require pre- and post-transaction balances for both accounts and exact opposite net changes. Review transactions with multiple movements on either account, account creation or closure, and unsupported instruction types separately.
 
 [Solana getTransaction reference](https://solana.com/developers/docs/rpc/http/gettransaction) · [Circle USDC mint addresses](https://developers.circle.com/stablecoins/usdc-contract-addresses)
+
+## Replay a batch from saved evidence
+
+Run `node batch-replay.mjs manifest.json`. Supply an object with a `payouts` array of entries in the `example.json` format and a `transactions` array of saved `getTransaction` result objects using `jsonParsed` encoding. Results retain input order and identify each row as matched, mismatched, or unverified. Rows that share a token account within a transaction remain unverified to avoid booking the same net change twice. Exit status 2 takes precedence when any row is unverified, and status 1 indicates a mismatch when all rows have usable evidence. Offline replay checks consistency against the supplied files and cannot authenticate their finality or provenance.
