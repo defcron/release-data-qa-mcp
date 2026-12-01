@@ -1,0 +1,17 @@
+{
+  "matches": false,
+  "difference_count": 1,
+  "differences": [
+    {
+      "part": 1,
+      "measure": 3,
+      "kind": "key_cancellation",
+      "onset": "0/1",
+      "fifths": 2,
+      "staff": null,
+      "location": "left",
+      "change": "missing",
+      "count": 1
+    }
+  ]
+}

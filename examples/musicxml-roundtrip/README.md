@@ -1,0 +1,21 @@
+# Check a MusicXML export before release
+
+Compare a known-good score with the same score exported by a candidate build. The included synthetic pair moves from D major to C major in measure 3. The candidate keeps the new key and drops the explicit cancellation of the previous two sharps. The [expected report](result.json) shows one missing `key_cancellation` at the start of measure 3.
+
+## Prepare and quote the comparison
+
+Run from the repository root with Python 3 and Node.js 22 or later. The request helper reads `.musicxml`, `.xml`, and compressed `.mxl` files. It extracts the score named in the MXL container without unpacking files onto disk.
+
+```sh
+work=$(mktemp -d)
+curl -fsSL https://musicxml-roundtrip-check.defcronyke.workers.dev/tools/prepare-musicxml-request.py -o "$work/prepare.py"
+python3 "$work/prepare.py" examples/musicxml-roundtrip/baseline.musicxml examples/musicxml-roundtrip/export.musicxml > "$work/request.json"
+npm ci --prefix examples/buyer
+node examples/buyer/buyer.mjs --http --quote compare_musicxml "$work/request.json"
+```
+
+The quote request sends the prepared score text to the service without signing a payment. Use the synthetic pair for a trial and submit only scores you can share with the service. The current price is **0.04 USDC on Base**. The [free worked result](https://musicxml-roundtrip-check.defcronyke.workers.dev/example/key-cancellation) is available without uploading a file.
+
+For an authorized comparison, configure a buyer wallet as described in the [buyer guide](../../README.md#try-the-buyer-example) and use `--pay` in place of `--quote`. Retain the comparison result and payment receipt with the candidate build. For release review, inspect reported differences in the target editor. The comparison covers selected score data, including notes, timing, traditional keys, and explicit cancellations. Check engraving and editor import separately.
+
+For a hands-on check of one exporter build in one agreed notation editor, see the [C$1,000 MusicXML export review](https://musicxml-roundtrip-check.defcronyke.workers.dev/team-review).
