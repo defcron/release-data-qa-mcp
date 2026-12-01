@@ -14,6 +14,8 @@ Custom comparisons use x402 V2 and USDC on Base. Your MCP client must support x4
 
 The [Agent Tools MCP card](https://agent-tools.cloud/mcp/servers/release-and-data-qa) checks discovery and health. MCP payment quotes are returned by tool calls and can be previewed with the buyer example below. For HTTP x402, use the individual verified routes in the table.
 
+The [Glama connector](https://glama.ai/mcp/connectors/io.github.defcron/release-data-qa) lists all five comparison tools and the free `get_example` tool. Use the free tool to preview a worked input, then use the buyer example or an x402-capable HTTP client when you are ready to pay for your own comparison.
+
 Use redacted inputs. Send support questions to [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
 
 This repository holds the public MCP Registry listing and its publishing workflow.
