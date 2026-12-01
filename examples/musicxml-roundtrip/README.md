@@ -21,3 +21,7 @@ For an authorized comparison, configure a buyer wallet as described in the [buye
 For a hands-on check of one exporter build in one agreed notation editor, see the [C$1,000 MusicXML export review](https://musicxml-roundtrip-check.defcronyke.workers.dev/team-review).
 
 The [PDF and MusicXML fixture pairs](https://musicxml-roundtrip-check.defcronyke.workers.dev/team-review) cover repeat marks and a key change, independent voices, and note and rest placement across parts. Start with the PDF if you are testing a scanner or recognition workflow. Compare its original MusicXML output with the matching reference before re-exporting through another editor. The [missing repeat example](https://musicxml-roundtrip-check.defcronyke.workers.dev/example/repeat) shows one reported difference.
+
+## Run a small fixture suite offline
+
+The [MusicXML Round-Trip QA Starter Kit](https://shieldz.cash/unlock/5FXYXBGEQgp2jaLVxVoy) costs US$32.22. It includes two synthetic single-part MusicXML scores and a standard-library Python comparator. Run it locally to check rests, ties, nested tuplets, and normalized notes and durations. The checkout delivers the ZIP after payment confirmation.
