@@ -13,6 +13,19 @@ python3 prepare.py --results results.json --tests tests.json \
 
 Omit `--tests` when every result already contains a case ID. The output keeps case IDs, status markers and row counts. It removes test names, comments, stack traces, log output and timestamps. Case IDs can still be sensitive, so inspect the payload before sending it.
 
+### Fetch results directly from TestRail
+
+On TestRail 6.7 or later, inject `TESTRAIL_USERNAME` and `TESTRAIL_API_KEY` as CI secrets for an account with access to the run. After every upload has finished, run these commands from this directory.
+
+```sh
+python3 fetch_run.py --url "$TESTRAIL_URL" --run "$TESTRAIL_RUN_ID" \
+  --start "$UPLOAD_START" --end "$UPLOAD_END" > results.json
+python3 prepare.py --results results.json \
+  --start "$UPLOAD_START" --end "$UPLOAD_END" shard-*.xml > request.json
+```
+
+Use a dedicated run for the batch and stop the job if either command fails. The fetch uses GET against your HTTPS TestRail installation, reads all result pages, and looks up missing case IDs in the same run. It rejects redirects and omits comments and custom fields from the local export. Review the prepared request before sending it to the comparison service. [Results and pagination](https://support.testrail.com/hc/en-us/articles/7077819312404-Results#getresultsforrun) · [API key authentication](https://support.testrail.com/hc/en-us/articles/7077039051284-Accessing-the-TestRail-API)
+
 ## Try the synthetic controls
 
 Both controls use the same two JUnit shards and case mappings. From this directory, run:
